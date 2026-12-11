@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-black: #0B0B0C;
+  --bg-surface: #141416;
+  --color-cream: #EDE3D3;
+  --color-red: #C8141E;
+  --color-red-hover: #E01B27;
+  --color-red-deep: #9E0F17;
+  --color-muted: #8A8A8F;
+  --color-hairline: rgba(237, 227, 211, 0.12);
+}
+
+html {
+  background-color: var(--bg-black);
+  color: var(--color-cream);
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 227, 211, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8141E;
+}
+
+/* Editorial Cards & Borders */
+.editorial-border {
+  border: 1px solid var(--color-hairline);
+}
+
+.editorial-card {
+  background: #141416;
+  border: 1px solid var(--color-hairline);
+  transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  border-color: rgba(200, 20, 30, 0.55);
+  box-shadow: 0 18px 42px -14px rgba(200, 20, 30, 0.28);
+  transform: translateY(-3px);
+}
+
+/* Focus Visible */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #0B0B0C, 0 0 0 4px #C8141E;
+}
+
+/* Badge slow rotation (paused if reduced motion) */
+@keyframes badgeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-badge-spin {
+  animation: badgeSpin 20s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-badge-spin {
+    animation: none !important;
+  }
+
+  .custom-cursor-element {
+    display: none !important;
+  }
+}
+
+/* Touch device cursor fallback */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-element {
+    display: none !important;
+  }
+}

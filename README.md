@@ -1,85 +1,115 @@
-# Don Johns — Personal Portfolio 🌌
+# Don Johns — AI-Integrated Software Developer Portfolio
 
-[![Deploy with Vercel](https://vercel.com/button)](https://portfolio-iota-beryl-cbh46qy4od.vercel.app/)
-[![Website Live](https://img.shields.io/badge/Website-Live-brightgreen.svg)](https://portfolio-iota-beryl-cbh46qy4od.vercel.app/)
+[![Build & Deploy](https://img.shields.io/badge/Vercel-Production%20Ready-brightgreen.svg)](https://portfolio-iota-beryl-cbh46qy4od.vercel.app/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue.svg)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-r160-orange.svg)](https://threejs.org/)
+[![React](https://img.shields.io/badge/React-18.3-cyan.svg)](https://react.dev/)
 
-> A personal portfolio website showcasing my work in Full Stack Development with a focus/interest in Data Analytics, built with a dark space-themed aesthetic.
+> Editorial 3D interactive portfolio for **Don Johns** — AI-Integrated Software Developer. Built with React, TypeScript, Three.js (`@react-three/fiber`), GSAP, Lenis smooth scrolling, and a Vercel serverless AI assistant (`/api/chat`).
 
-🔗 **Live Site:** [https://portfolio-iota-beryl-cbh46qy4od.vercel.app/](https://portfolio-iota-beryl-cbh46qy4od.vercel.app/)
+🔗 **Live Deployment:** [https://portfolio-iota-beryl-cbh46qy4od.vercel.app/](https://portfolio-iota-beryl-cbh46qy4od.vercel.app/)
 
 ---
 
-## 📖 Overview
-
-This portfolio presents my background as a **B.Tech Computer Science student** at Amal Jyothi College of Engineering, Kerala. It highlights my technical skills, academic projects, education, and contact information through a streamlined, single-page layout designed to offer an immersive user experience.
-
-## 🚀 Features
-
-- **Immersive Visuals**: Animated parallax Earth background paired with a modern dark space theme.
-- **Glassmorphism UI**: Sleek, frosted-glass card designs for a premium feel.
-- **Dynamic Project Showcase**: Built-in category filtering (All / Web Dev / Data Analytics) to easily navigate through my work.
-- **Interactive Contact Section**: Integrated Google Forms backend with a custom success modal for seamless communication.
-- **Fully Responsive**: Optimized layout for desktop, tablet, and mobile devices.
-- **Smooth Navigation**: Custom smooth scrolling for an elegant browsing experience.
-- **Direct Resume Access**: One-click PDF download link for potential employers.
-
-## 🗂️ Sections
-
-1. **Home** — Hero section featuring a brief introduction and intuitive call-to-action buttons.
-2. **About** — Personal summary, interests, and educational background.
-3. **Skills** — Key technical proficiencies spanning across software development and data analytics.
-4. **Projects** — Detailed project highlights with interactive category filtering.
-5. **Contact** — Direct contact details, social media links, and a functional contact form.
-
-## 🛠️ Tech Stack
+## 🛠️ Architecture & Tech Stack
 
 | Layer | Technology |
 | :--- | :--- |
-| **Markup** | HTML5 |
-| **Styling** | CSS3 (Custom, no framework) |
-| **Scripting** | Vanilla JavaScript |
-| **Icons** | Font Awesome 6 |
-| **Typography** | Google Fonts (Inter) |
-| **Form Backend** | Google Forms |
-| **Deployment** | Vercel |
+| **Framework & Runtime** | [React 18.3](https://react.dev/) + [Vite 5](https://vitejs.dev/) + [TypeScript](https://www.typescriptlang.org/) |
+| **3D & WebGL Engine** | [Three.js](https://threejs.org/) + [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber) + [@react-three/drei](https://github.com/pmndrs/drei) |
+| **Smooth Motion** | [Lenis](https://lenis.darkroom.engineering/) + [GSAP 3](https://greensock.com/gsap/) |
+| **Styling & Tokens** | [Tailwind CSS 3](https://tailwindcss.com/) with editorial tokens (`#0B0807`, `#EDE4D3`, `#C8201F`, `#9A8F84`) |
+| **Typography** | `Anton` (Display), `Playfair Display` (Serif), `Inter` (Body), `JetBrains Mono` (Metadata), `Mrs Saint Delafield` (Signature) |
+| **Icons** | [Lucide React](https://lucide.dev/) |
+| **AI Assistant** | Floating `AskAI` drawer backed by Vercel serverless `api/chat.ts` (Anthropic Claude API) |
+| **Form Backend** | Direct integration to Google Forms backend |
+| **Hosting** | [Vercel](https://vercel.com/) |
+
+---
 
 ## 📂 Project Structure
 
 ```bash
 portfolio/
-├── index.html       # Main HTML structure
-├── style.css        # All styling, animations, and responsive rules
-├── script.js        # DOM manipulation, filtering, scroll, and modal logic
-├── images/
-│   └── profile.jpg  # Profile photograph
-└── resume/
-    └── Don_Johns_resume.pdf # Downloadable resume
+├── api/
+│   └── chat.ts              # Vercel serverless endpoint for AskAI (Claude API + fallback)
+├── legacy/                  # Preserved previous static site files
+├── public/
+│   ├── images/
+│   │   ├── don-cutout.png   # Hero foreground portrait cut-out
+│   │   ├── profile.jpg      # Profile photograph
+│   │   └── study-flow.png   # Project preview image
+│   ├── resume/
+│   │   └── Don_Johns_resume.pdf # Downloadable resume
+│   ├── favicon.svg          # Editorial DJ monogram icon
+│   ├── og-image.png         # 1200x630 OpenGraph card
+│   └── robots.txt
+├── src/
+│   ├── components/          # Reusable UI primitives
+│   │   ├── AskAI.tsx        # Floating AI assistant chat drawer
+│   │   ├── CustomCursor.tsx # Red dot + follower ring cursor with contextual labels
+│   │   ├── Navbar.tsx       # Editorial top bar & mobile drawer
+│   │   ├── NoiseOverlay.tsx # Subtle film-grain SVG noise overlay
+│   │   ├── Preloader.tsx    # Expanding red circle editorial preloader
+│   │   ├── ProjectModal.tsx # Project specification modal
+│   │   ├── RotatingBadge.tsx# Circular rotating SVG badge
+│   │   └── SuccessModal.tsx # Contact form confirmation modal
+│   ├── data/
+│   │   └── content.ts       # Single source of truth for all personal content
+│   ├── hooks/
+│   │   ├── useLenis.ts      # Smooth scroll sync with GSAP ScrollTrigger
+│   │   ├── useMousePosition.ts
+│   │   └── useReducedMotion.ts
+│   ├── scene/               # Fixed full-screen Three.js WebGL canvas
+│   │   ├── CameraRig.tsx    # Scroll-driven camera choreography
+│   │   ├── RedOrb.tsx       # Glossy 3D red orb with neural wireframe shell
+│   │   └── SceneCanvas.tsx  # Canvas setup with PerformanceMonitor & tab visibility pause
+│   ├── sections/            # Editorial DOM sections
+│   │   ├── HeroSection.tsx
+│   │   ├── AboutSection.tsx
+│   │   ├── SkillsSection.tsx
+│   │   ├── ProjectsSection.tsx
+│   │   ├── ExperienceSection.tsx
+│   │   ├── ContactSection.tsx
+│   │   └── Footer.tsx
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html               # Semantic HTML shell, SEO metadata, JSON-LD Person schema
+├── package.json
+├── tailwind.config.js
+└── vite.config.ts
 ```
 
-## 💻 Local Setup
+---
 
-This is a static website, so no complex build tools or dependencies are required. To view the project locally:
+## ✏️ How to Update Personal Content
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/don8891/portfolio.git
-   ```
-2. Navigate to the project directory:
-   ```bash
-   cd portfolio
-   ```
-3. Open `index.html` directly in your favorite web browser, or serve it using a local HTTP server:
-   ```bash
-   python -m http.server 8000
-   ```
+All personal content (bio, social links, skills, experience, education, projects, contact details, and AI assistant prompt) lives in a single typed file:
 
-## 📫 Contact & Connect
+👉 **[`src/data/content.ts`](src/data/content.ts)**
 
-Feel free to reach out if you'd like to collaborate, discuss software engineering or data analytics, or just say hi!
-
-- **Email**: [donjohns876@gmail.com](mailto:donjohns876@gmail.com)
-- **GitHub**: [@don8891](https://github.com/don8891)
-- **LinkedIn**: [Don Johns](https://linkedin.com/in/donjohns123)
+1. Open `src/data/content.ts`.
+2. Update `PERSONAL_CONTENT.projects`, `PERSONAL_CONTENT.skills`, `PERSONAL_CONTENT.experience`, or `PERSONAL_CONTENT.aiChat`.
+3. Run `npx tsc --noEmit`, `npm run lint`, and `npm run build` to verify.
 
 ---
-*Designed & Built by [Don Johns](https://portfolio-iota-beryl-cbh46qy4od.vercel.app/)*
+
+## 🤖 AI Assistant Setup (`ANTHROPIC_API_KEY`)
+
+The floating **Ask my AI** chat drawer posts to `/api/chat` (`api/chat.ts`):
+- Set `ANTHROPIC_API_KEY` in your **Vercel Project Settings → Environment Variables** (never expose it in client-side `VITE_*` variables).
+- When `ANTHROPIC_API_KEY` is not set (such as local static preview), `/api/chat` and `AskAI` gracefully return a concise summary of Don Johns' background.
+
+---
+
+## 🚀 Local Development
+
+```bash
+npm install
+npm run dev
+npx tsc --noEmit
+npm run lint
+npm run build
+npm run preview
+```

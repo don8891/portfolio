@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-iota-beryl-cbh46qy4od.vercel.app/sitemap.xml
