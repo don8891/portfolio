@@ -238,11 +238,11 @@ export const PERSONAL_CONTENT = {
       featured: true,
     },
     {
-      id: "securepay-ai",
+      id: "fraudshield",
       number: "03",
-      title: "SecurePay AI",
+      title: "FraudShield",
       tagline: "Fraud Detection & Risk Analysis Platform for transaction telemetry.",
-      description: "An advanced machine learning system currently in active development for financial fraud detection. Utilizing the benchmark IEEE-CIS transaction dataset to engineer feature extraction, class-imbalance mitigation, and fraud risk classification pipelines.",
+      description: "A federated-learning fraud detection dashboard that analyzes uploaded transaction batches using a FedProx deep neural network trained on the IEEE-CIS fraud dataset. Transactions are preprocessed (median imputation, categorical encoding, standard scaling) and flagged using a 0.85 decision threshold.",
       category: "ai",
       status: "IN DEVELOPMENT",
       dataset: "IEEE-CIS Fraud Detection Benchmark (590k+ transactions)",
@@ -254,7 +254,8 @@ export const PERSONAL_CONTENT = {
         "Comprehensive model evaluation across precision-recall trade-offs",
       ],
       githubUrl: "https://github.com/don8891",
-      image: "/images/study-flow.png",
+      image: "/images/fraudshield.png",
+      imageAlt: "FraudShield federated fraud analytics dashboard showing FedProx DNN model and transaction analysis",
       featured: true,
     },
   ] as Project[],
@@ -278,7 +279,7 @@ His verified background:
 - Projects:
   1. Study Flow: AI-assisted study management with automated scheduling, LLM quiz synthesis, OCR, Firebase, React & Flask.
   2. HealthBeacon: AI health awareness chatbot with RAG, vector databases, and semantic search.
-  3. SecurePay AI (In Development): Fraud detection platform on IEEE-CIS transaction dataset using PyTorch and Scikit-Learn.
+  3. FraudShield (In Development): Fraud detection platform on IEEE-CIS transaction dataset using PyTorch and Scikit-Learn.
 - Achievements:
   - I2U Innovation Program: Phase 2 project funding.
   - Smart India Hackathon: Institute-level shortlist.
