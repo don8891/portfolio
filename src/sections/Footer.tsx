@@ -1,6 +1,6 @@
 import React from 'react';
 import { PERSONAL_CONTENT } from '../data/content';
-import { ArrowUp, Github, Linkedin, Heart, Globe } from 'lucide-react';
+import { ArrowUp, Github, Linkedin, Globe } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -19,13 +19,6 @@ export const Footer: React.FC = () => {
             <h3 className="text-sm font-display font-bold text-cream tracking-wide">{PERSONAL_CONTENT.name}</h3>
             <p className="text-xs text-muted font-mono">Computer Science Undergraduate // AI & Full-Stack</p>
           </div>
-        </div>
-
-        {/* Center: Attribution */}
-        <div className="flex items-center gap-1.5 text-xs text-muted font-mono">
-          <span>Architected with</span>
-          <Heart className="h-3.5 w-3.5 text-red fill-red" />
-          <span>using React, TypeScript & Tailwind CSS</span>
         </div>
 
         {/* Right: Socials & Back to Top */}
