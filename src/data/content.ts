@@ -67,7 +67,7 @@ export const PERSONAL_CONTENT = {
     linkedin: "https://www.linkedin.com/in/donjohns123",
   },
   portfolioUrl: "https://portfolio-iota-beryl-cbh46qy4od.vercel.app/",
-  resumeUrl: "/resume/Don_Johns_resume.pdf",
+  resumeUrl: "/resume/don_resume.pdf",
   cutoutImage: "/images/don-cutout.png",
   stats: [
     { value: "03", label: "Featured Projects" },

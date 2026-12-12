@@ -6,7 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { GraduationCap, FolderGit2, Layers, Download, ArrowDownRight } from 'lucide-react';
+import { GraduationCap, Download, ArrowDownRight } from 'lucide-react';
 import { HERO_CONTENT, HeroStat, SITE_CONFIG } from '../data/constants';
 import { RotatingBadge } from '../components/RotatingBadge';
 import { MagneticButton } from '../components/MagneticButton';
@@ -19,28 +19,26 @@ interface StatIconProps {
 const StatIcon: React.FC<StatIconProps> = ({ type }) => {
   const iconClass = 'h-3.5 w-3.5 text-[#C8141E] shrink-0';
   if (type === 'graduation') return <GraduationCap className={iconClass} strokeWidth={1.75} />;
-  if (type === 'projects') return <FolderGit2 className={iconClass} strokeWidth={1.75} />;
-  return <Layers className={iconClass} strokeWidth={1.75} />;
+  return null;
 };
 
 interface CountUpValueProps {
   rawValue: string;
-  suffix?: string;
   delayMs?: number;
 }
 
-const CountUpValue: React.FC<CountUpValueProps> = ({ rawValue, suffix = '', delayMs = 950 }) => {
+const CountUpValue: React.FC<CountUpValueProps> = ({ rawValue, delayMs = 950 }) => {
   const prefersReducedMotion = useReducedMotion();
   const isNumeric = /^\d+$/.test(rawValue.trim());
   const targetNum = isNumeric ? parseInt(rawValue, 10) : 0;
   const startNum = isNumeric && targetNum >= 1000 ? targetNum - 40 : 0;
   const [display, setDisplay] = useState<string>(
-    prefersReducedMotion || !isNumeric ? `${rawValue}${suffix}` : `${startNum}${suffix}`
+    prefersReducedMotion || !isNumeric ? rawValue : `${startNum}`
   );
 
   useEffect(() => {
     if (prefersReducedMotion || !isNumeric) {
-      setDisplay(`${rawValue}${suffix}`);
+      setDisplay(rawValue);
       return;
     }
 
@@ -53,7 +51,7 @@ const CountUpValue: React.FC<CountUpValueProps> = ({ rawValue, suffix = '', dela
         const progress = Math.min((now - startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = Math.round(startNum + (targetNum - startNum) * eased);
-        setDisplay(`${current}${suffix}`);
+        setDisplay(`${current}`);
         if (progress < 1) {
           rafId = requestAnimationFrame(tick);
         }
@@ -66,7 +64,7 @@ const CountUpValue: React.FC<CountUpValueProps> = ({ rawValue, suffix = '', dela
       window.clearTimeout(timeoutId);
       cancelAnimationFrame(rafId);
     };
-  }, [rawValue, suffix, delayMs, isNumeric, targetNum, startNum, prefersReducedMotion]);
+  }, [rawValue, delayMs, isNumeric, targetNum, startNum, prefersReducedMotion]);
 
   return <span>{display}</span>;
 };
@@ -382,11 +380,11 @@ export const HeroSection: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Row of 3 Stat Blocks */}
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#EDE3D3]/10">
+                {/* Stat Block */}
+                <div className="flex items-center justify-start pt-2 border-t border-[#EDE3D3]/10">
                   {HERO_CONTENT.stats.map((stat, idx) => (
                     <div key={stat.id} className="flex flex-col min-w-0">
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1.5">
                         <StatIcon type={stat.icon} />
                         <span
                           className="font-display text-[#EDE3D3] leading-none tracking-wide"
@@ -394,7 +392,6 @@ export const HeroSection: React.FC = () => {
                         >
                           <CountUpValue
                             rawValue={stat.value}
-                            suffix={stat.suffix}
                             delayMs={900 + idx * 120}
                           />
                         </span>
@@ -422,7 +419,7 @@ export const HeroSection: React.FC = () => {
                     href={SITE_CONFIG.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    download="Don_Johns_resume.pdf"
+                    download="don_resume.pdf"
                     variant="outline"
                     className="!px-4 !py-2.5 !text-[11px]"
                   >
@@ -489,7 +486,7 @@ export const HeroSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-[#EDE3D3]/10">
+              <div className="flex items-center justify-start pt-2 border-t border-[#EDE3D3]/10">
                 {HERO_CONTENT.stats.map((stat, idx) => (
                   <div key={stat.id} className="flex flex-col">
                     <div className="flex items-center gap-1.5">
@@ -497,7 +494,6 @@ export const HeroSection: React.FC = () => {
                       <span className="font-display text-xl text-[#EDE3D3] leading-none tracking-wide">
                         <CountUpValue
                           rawValue={stat.value}
-                          suffix={stat.suffix}
                           delayMs={900 + idx * 120}
                         />
                       </span>
@@ -523,7 +519,7 @@ export const HeroSection: React.FC = () => {
                   href={SITE_CONFIG.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  download="Don_Johns_resume.pdf"
+                  download="don_resume.pdf"
                   variant="outline"
                 >
                   <Download className="h-3.5 w-3.5 text-[#C8141E]" />
@@ -643,16 +639,15 @@ export const HeroSection: React.FC = () => {
               {HERO_CONTENT.rightBio}
             </p>
 
-            {/* 3 Stats in a single row */}
-            <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#EDE3D3]/10">
+            {/* Stat Block */}
+            <div className="flex justify-center py-3 border-y border-[#EDE3D3]/10">
               {HERO_CONTENT.stats.map((stat, idx) => (
                 <div key={stat.id} className="flex flex-col items-center">
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     <StatIcon type={stat.icon} />
                     <span className="font-display text-lg text-[#EDE3D3] leading-none">
                       <CountUpValue
                         rawValue={stat.value}
-                        suffix={stat.suffix}
                         delayMs={800 + idx * 100}
                       />
                     </span>
@@ -679,7 +674,7 @@ export const HeroSection: React.FC = () => {
                 href={SITE_CONFIG.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                download="Don_Johns_resume.pdf"
+                download="don_resume.pdf"
                 variant="outline"
               >
                 <Download className="h-3.5 w-3.5 text-[#C8141E]" />

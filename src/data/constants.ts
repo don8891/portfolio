@@ -1,19 +1,15 @@
 export interface HeroStat {
   id: string;
   value: string;
-  suffix?: string;
   label: string;
-  icon: 'graduation' | 'projects' | 'stacks';
+  icon: 'graduation';
 }
 
 /**
- * Editable Hero Metrics & Placeholders
- * Replace '[X]' and '[Y]' with exact numbers whenever ready.
+ * Editable Hero Metrics
  */
 export const HERO_METRICS = {
   graduatingYear: '2027',
-  projectsBuilt: '[X]',
-  techStacks: '[Y]',
 } as const;
 
 export const SITE_CONFIG = {
@@ -21,7 +17,7 @@ export const SITE_CONFIG = {
   brandRight: 'Johns',
   topBarLabel: 'PORTFOLIO',
   availabilityText: 'OPEN TO INTERNSHIPS',
-  resumeUrl: '/resume/Don_Johns_resume.pdf',
+  resumeUrl: '/resume/don_resume.pdf',
   portraitUrl: '/images/don-cutout.png',
   portraitAlt: 'Don Johns — Full Stack Developer portrait',
   email: 'donjohns876@gmail.com',
@@ -58,19 +54,6 @@ export const HERO_CONTENT = {
       value: HERO_METRICS.graduatingYear,
       label: 'GRADUATING',
       icon: 'graduation',
-    },
-    {
-      id: 'projects',
-      value: HERO_METRICS.projectsBuilt,
-      suffix: '+',
-      label: 'PROJECTS BUILT',
-      icon: 'projects',
-    },
-    {
-      id: 'stacks',
-      value: HERO_METRICS.techStacks,
-      label: 'TECH STACKS',
-      icon: 'stacks',
     },
   ] as HeroStat[],
 } as const;
