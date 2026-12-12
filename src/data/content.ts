@@ -13,6 +13,7 @@ export interface Project {
   githubUrl: string;
   liveUrl?: string;
   image: string;
+  imageAlt?: string;
   featured: boolean;
 }
 
@@ -232,7 +233,8 @@ export const PERSONAL_CONTENT = {
         "Asynchronous AI state management and query guardrails",
       ],
       githubUrl: "https://github.com/don8891",
-      image: "/images/study-flow.png",
+      image: "/images/healthbeacon.png",
+      imageAlt: "HealthBeacon AI landing page showing the personal AI health guide hero",
       featured: true,
     },
     {

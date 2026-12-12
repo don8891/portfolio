@@ -88,7 +88,7 @@ export const ProjectsSection: React.FC = () => {
                 <div className="relative h-48 w-full overflow-hidden rounded-xl border border-hairline/60 bg-warm-black mb-5">
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={project.imageAlt ?? project.title}
                     width={400}
                     height={220}
                     className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"

@@ -70,7 +70,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         <div className="mt-5 overflow-hidden rounded-xl border border-hairline/60 bg-warm-black">
           <img
             src={project.image}
-            alt={project.title}
+            alt={project.imageAlt ?? project.title}
             width={600}
             height={300}
             className="w-full h-56 object-cover object-top transition-transform duration-500 hover:scale-105"
